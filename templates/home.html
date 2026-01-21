@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Thoughts on Technology, Growth, and Software Craft</h1>
+        <p>
+            Practical insights on backend development, APIs, productivity,
+            and building real-world systems.
+        </p>
+
+        <a href="/blog" class="hero-cta">Read the Blog →</a>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/image.png') }}" class="banner" />
+</section>
+{% endblock %}
+
+
+

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title">
+    Category: <span class="highlight">{{ category }}</span>
+</h2>
+
+<div class="posts">
+    {% for post in posts %}
+    <div class="card">
+        <span class="category-badge">{{ post.category }}</span>
+
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.summary }}</p>
+
+        <a href="/post/{{ post.id }}" class="read-more">
+            Read More →
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

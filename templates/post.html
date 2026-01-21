@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="post-detail">
+    <h2>{{ post.title }}</h2>
+    <div class="post-meta">
+        Category: {{ post.category }}
+    </div>
+    <p>{{ post.content }}</p>
+</div>
+{% endblock %}

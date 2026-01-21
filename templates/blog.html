@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Blog title -->
+<div class="blog-header">
+    <h2 class="page-title">Articles</h2>
+    <p class="blog-subtitle">
+        Deep dives, guides, and practical insights on software and growth.
+    </p>
+</div>
+
+<!-- Search Bar -->
+<div class="search-box">
+    <form action="/search" method="get">
+        <input type="text" name="q" placeholder="Search posts..." />
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- Featured Post Section -->
+
+<section class="featured-post">
+    <span>Featured</span>
+    <h3>Getting Started with Python</h3>
+    <p>
+        A thoughtful introduction to Python and why it remains one of the
+        most versatile languages today.
+    </p>
+    <a href="/post/1" class="read-article">Read Article →</a>
+</section>
+
+<!-- Posts Grid -->
+<div class="posts">
+    {% for post in posts %}
+    <div class="card">
+        <span class="category-badge">{{ post.category }}</span>
+
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.summary }}</p>
+
+        <a href="/post/{{ post.id }}" class="read-more">
+            Read More →
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

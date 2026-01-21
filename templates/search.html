@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title">
+    Search Results for “{{ query }}”
+</h2>
+
+<!-- Search Bar -->
+<div class="search-box">
+    <form action="/search" method="get">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search posts..."
+            value="{{ query }}"
+        />
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+{% if posts %}
+<div class="posts">
+    {% for post in posts %}
+    <div class="card">
+        <span class="category-badge">{{ post.category }}</span>
+
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.summary }}</p>
+
+        <a href="/post/{{ post.id }}" class="read-more">
+            Read More →
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="no-results">
+    No posts matched your search.
+</p>
+{% endif %}
+
+{% endblock %}
