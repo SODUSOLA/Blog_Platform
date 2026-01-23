@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, abort
+from flask import Flask, render_template, request, abort, jsonify
 
 app = Flask(__name__)
 
@@ -171,13 +171,23 @@ def post(post_id):
 @app.route("/search")
 def search():
     query = request.args.get("q", "").lower()
+    
+    if not query:
+        return jsonify([])
+    
     results = [
-        post for post in posts
+        {
+            "id": post["id"],
+            "title": post["title"],
+            "summary": post["summary"],
+            "category": post["category"]
+        }
+        for post in posts
         if query in post["title"].lower() or query in post["content"].lower()
-    ]
-    return render_template("search.html", posts=results, query=query)
-
-
+        ]
+    
+    return jsonify(results)
+    
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("404.html"), 404

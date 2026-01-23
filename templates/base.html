@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprints</title>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <meta charset="UTF-8">
-    <title>TechieVersity Blog</title>
+
+    <!-- Styles -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/blog.css') }}">
 </head>
 <body>
-    
+
 <header>
-    <h1>TechieVersity's Gist</h1>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/blog">Blog</a>
-        <a href="/category/Tech">Tech</a>
-        <a href="/category/Lifestyle">Lifestyle</a>
-    </nav>
+    <div class="nav-container">
+        <h1 class="logo"><span class="highlight">Blue</span>prints</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/blog">Blog</a>
+            <a href="/category/Tech">Tech</a>
+            <a href="/category/Lifestyle">Lifestyle</a>
+        </nav>
+    </div>
 </header>
 
 <main>

@@ -1,48 +1,96 @@
 {% extends "base.html" %}
 {% block content %}
 
-<!-- Blog title -->
-<div class="blog-header">
+<!-- Page Header -->
+<section class="blog-header">
     <h2 class="page-title">Articles</h2>
-    <p class="blog-subtitle">
-        Deep dives, guides, and practical insights on software and growth.
-    </p>
-</div>
+    <p class="blog-subtitle">Practical insights on software engineering, productivity, and growth.</p>
+</section>
 
-<!-- Search Bar -->
-<div class="search-box">
-    <form action="/search" method="get">
-        <input type="text" name="q" placeholder="Search posts..." />
-        <button type="submit">Search</button>
-    </form>
-</div>
+<!-- Search -->
+<section class="search-box">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search articles by title or topic…"
+        autocomplete="off"
+    />
+</section>
 
-<!-- Featured Post Section -->
+<!-- Live Search Results -->
+<section id="liveResults" class="live-results"></section>
 
+<!-- Featured Article -->
 <section class="featured-post">
-    <span>Featured</span>
+    <span class="featured-label">Featured</span>
     <h3>Getting Started with Python</h3>
-    <p>
-        A thoughtful introduction to Python and why it remains one of the
-        most versatile languages today.
-    </p>
+    <p>A thoughtful introduction to Python and why it remains one of the most versatile programming languages today.</p>
     <a href="/post/1" class="read-article">Read Article →</a>
 </section>
 
 <!-- Posts Grid -->
-<div class="posts">
+<section class="posts">
     {% for post in posts %}
-    <div class="card">
+    <article class="card">
         <span class="category-badge">{{ post.category }}</span>
-
         <h3>{{ post.title }}</h3>
         <p>{{ post.summary }}</p>
-
-        <a href="/post/{{ post.id }}" class="read-more">
-            Read More →
-        </a>
-    </div>
+        <a href="/post/{{ post.id }}" class="read-more">Read More →</a>
+    </article>
     {% endfor %}
-</div>
+</section>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const resultsBox = document.getElementById("liveResults");
+const postsGrid = document.querySelector(".posts");
+const featuredPost = document.querySelector(".featured-post");
+
+if (searchInput) {
+    searchInput.addEventListener("input", async () => {
+        const query = searchInput.value.trim();
+
+        if (query.length < 2) {
+            resultsBox.innerHTML = "";
+            postsGrid.style.display = "grid";
+            featuredPost.style.display = "block";
+            return;
+        }
+
+        resultsBox.innerHTML = "<p class='searching'>Searching…</p>";
+        featuredPost.style.display = "none";
+
+        try {
+            const response = await fetch(`/search?q=${encodeURIComponent(query)}`);
+            const results = await response.json();
+
+            if (results.length === 0) {
+                resultsBox.innerHTML = "<p class='no-results'>No articles found matching your search.</p>";
+                postsGrid.style.display = "none";
+                return;
+            }
+
+            postsGrid.style.display = "none";
+
+            resultsBox.innerHTML = results.map(post => `
+                <div class="live-card">
+                    <span class="category-badge">${escapeHtml(post.category)}</span>
+                    <h4>${escapeHtml(post.title)}</h4>
+                    <p>${escapeHtml(post.summary)}</p>
+                    <a href="/post/${post.id}">Read Article →</a>
+                </div>
+            `).join("");
+        } catch (error) {
+            resultsBox.innerHTML = "<p class='no-results'>Error loading search results.</p>";
+        }
+    });
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+</script>
 
 {% endblock %}
